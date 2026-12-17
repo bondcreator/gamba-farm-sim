@@ -1,3 +1,8 @@
+# Regenerating offline dialogue
+
+The game already includes all voice clips. To regenerate them, save the following as Voices.ps1 under Tools and use Windows PowerShell 5.1 with the Microsoft Zira and David voices.
+
+```powershell
 # Run with Windows PowerShell 5.1. All speech is synthesized locally.
 param([string]$Only)
 $ErrorActionPreference = 'Stop'
@@ -60,3 +65,4 @@ Write-Dialogue Future "I don't know where we go from here." Zira -1
 Write-Dialogue Extract "We need you in the White House." David -1
 Write-Dialogue Strike "Golden egg detected. Nuclear strike in ten seconds." David
 Write-Dialogue Army "U.S. Army. No witnesses." David 1
+```

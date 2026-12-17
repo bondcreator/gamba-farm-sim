@@ -11,3 +11,8 @@ Saved/
 
 Build/Windows/
 *.zip
+
+# Local launchers and Windows maintenance scripts
+*.cmd
+*.bat
+*.ps1

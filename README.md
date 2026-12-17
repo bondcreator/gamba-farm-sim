@@ -1,22 +1,18 @@
 # Gamba Farm Sim
 
-A first-person, single-player homestead game for Unreal Engine 5.9 on Windows. One economy, one run at a time. Reach $1,000,000 in cash to trigger extraction. A new run resets your inventory and story. There is no save file.
+Grow 40 kinds of fruits and vegetables, survive the night, and earn a million dollars on an isolated Texas farm.
 
-## Play
+## [Click here to download for Windows](https://github.com/bondcreator/gamba-farm-sim/releases/latest/download/Gamba-Farm-Sim-Windows.zip)
 
-From a source checkout, double-click **Play.cmd** to build and launch the game with Unreal Engine 5.9. The internal project and executable names remain LastAcre. For a packaged Windows copy, extract the entire archive and open **LastAcre.exe** alongside the Engine and LastAcre folders.
+**Windows x64 · 356 MB** · [All downloads](https://github.com/bondcreator/gamba-farm-sim/releases)
 
-## Developer setup
+Right-click the downloaded ZIP and choose **Extract All**. Open the extracted folder and double-click **LastAcre.exe**. Keep the **Engine** and **LastAcre** folders beside it. No Unreal Editor, Blender, or terminal required.
 
-Play.cmd is the optional editor launcher. It looks for UE 5.9 under the user profile and Program Files. Set UE_ROOT for another path. For a clean checkout or after changing C++ code, install Visual Studio 2022 Build Tools with Desktop development with C++, MSVC v143 and a Windows SDK. Close running copies and use the following from a terminal in this folder.
+![Harvesting potatoes beside the irrigation channels](Docs/farm.png)
 
-```bat
-.\Play.cmd build
-```
+## Playing
 
-For editor work, open LastAcre.uproject and choose Play in Standalone Game. The engine Entry map starts empty. AcreMode spawns the farm at runtime. The editor viewport before Play will be empty. Alt+F4 closes the game at any time.
-
-## First harvest
+This is a single-player game. Each new run starts fresh. There is no save file. The screen flashes red once per second when hunger reaches zero.
 
 1. Click Start playing. Walk with WASD, turn with the mouse and hold Shift to run. Your shovel stays equipped.
 2. Aim at a brown tile. Press E or left mouse to dig, then press again to plant. Holding the button performs both actions. Growth starts immediately. When the current seeds run out, the next stocked crop in market order is selected automatically, wrapping back to the first crop as needed. The blue strips are flowing irrigation channels.
@@ -35,25 +31,6 @@ An egg replaces a planting with probability 1 in 1,000,000. Other plantings roll
 
 Press F1 during a run. The simulation pauses while this menu is open. Use the on-screen keypad, then apply the value to a control. The tabs cover cash, story, endings, drops, threats, survival, land, time and weather. Zero disables a roll, one guarantees it. Force places rare produce in inventory for sale. The golden encounter still requires looking at it. Plot shrinking discards outer cells. Reset family lowers peak and current wealth below marriage eligibility. The $1B shortcut, setting or adding cash to reach a billion, and selling the egg all trigger the nuclear strike. $1 million triggers extraction when you resume.
 
-## Sound and speech
+## Development
 
-Speech plays from local 24 kHz PCM files alongside captions. Walking, sprinting, planting and growth are silent. Effects include digging, harvesting, trading, weather, hunger, story beats, helicopter and strike sounds. The mixer lowers background levels during dialogue. Regenerate effects with node Tools/soundbank.mjs and node Tools/slap.mjs or speech with Tools/Voices.ps1 using Windows PowerShell and the Microsoft Zira and David voices.
-
-## Source and data
-
-| File | Responsibility |
-|---|---|
-| [Crops.csv](Content/Data/Crops.csv) | 20 vegetables and 20 fruits, costs, sale prices, timers and colors |
-| [Rules.csv](Content/Data/Rules.csv) | Rare denominators, rewards, milestones, starting gear, needs and land costs |
-| [FarmSim.h](Source/LastAcre/FarmSim.h) and [FarmSim.inl](Source/LastAcre/FarmSim.inl) | Run state, inventory, plots, weather, time, RNG and economy |
-| [Land.cpp](Source/LastAcre/Land.cpp) and [Interaction.cpp](Source/LastAcre/Interaction.cpp) | Engine setup, input, movement, interaction and audio triggers |
-| [AcreAudio.cpp](Source/LastAcre/AcreAudio.cpp) | PCM mixer, ambient loops, effects and speech |
-| [Story.cpp](Source/LastAcre/Story.cpp) and [Cast.cpp](Source/LastAcre/Cast.cpp) | Encounters, characters, camera and ending sequences |
-| [Rendering.cpp](Source/LastAcre/Rendering.cpp) and [Scenery.inl](Source/LastAcre/Scenery.inl) | Instanced meshes, lighting, crops and landscape |
-| [AcreHUD.cpp](Source/LastAcre/AcreHUD.cpp) | Menus, HUD and buttons |
-
-## Verification
-
-[Simulation checks](Tests/README.md) describe the portable test build and the 92.9-minute benchmark for a strategy that buys the highest-value crop affordable for a full batch. Actual time depends on player speed, trading strategy and luck.
-
-To run the accelerated visual tour, launch UnrealEditor.exe with the full path to LastAcre.uproject as its first argument followed by `-game -AcreSmoke -unattended -RenderOffscreen -windowed -ResX=1280 -ResY=720 -NoSound`. It exits automatically. Inspect Saved/Screenshots/WindowsEditor and search Saved/Logs/LastAcre.log for "Gamba Farm Sim tour". This test advances selected states directly and does not play three hours of live input.
+[Building from source, project files and tests](Docs/Development.md)
